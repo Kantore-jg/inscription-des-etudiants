@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système d'Inscription des Étudiants</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Dark Mode Toggle -->
+        <header>
+            <h1>🎓 Système d'Inscription des Étudiants</h1>
+            <button id="darkModeToggle" class="dark-mode-btn">
+                <span class="icon">🌙</span>
+                <span class="text">Mode Sombre</span>
+            </button>
+        </header>
+
+        <!-- Registration Form -->
+        <section class="registration-section">
+            <h2>Inscription d'un Nouvel Étudiant</h2>
+            <form id="studentForm" enctype="multipart/form-data">
+                <!-- Personal Information -->
+                <div class="form-group">
+                    <label for="nom">Nom *</label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="prenom">Prénom *</label>
+                    <input type="text" id="prenom" name="prenom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ecoleOrigine">École d'Origine *</label>
+                    <input type="text" id="ecoleOrigine" name="ecoleOrigine" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="identite">Document d'Identité Complète *</label>
+                    <input type="file" id="identite" name="identite" accept=".pdf,.jpg,.jpeg,.png" required>
+                    <small>Format accepté: PDF, JPG, PNG</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="anneeAcademique">Année Académique *</label>
+                    <input type="text" id="anneeAcademique" name="anneeAcademique" placeholder="Ex: 2024-2025" required>
+                </div>
+
+                <!-- Document Uploads -->
+                <div class="form-group">
+                    <label for="photoPasseport">Photo Passeport *</label>
+                    <input type="file" id="photoPasseport" name="photoPasseport" accept=".jpg,.jpeg,.png" required>
+                    <small>Format accepté: JPG, PNG - Cette photo apparaîtra sur la carte d'étudiant</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="cv">CV *</label>
+                    <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                    <small>Format accepté: PDF, DOC, DOCX</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="diplome">Diplôme d'État</label>
+                    <input type="file" id="diplome" name="diplome" accept=".pdf,.jpg,.jpeg,.png">
+                    <small>Optionnel - Format accepté: PDF, JPG, PNG</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="carteIdentite">Carte d'Identité *</label>
+                    <input type="file" id="carteIdentite" name="carteIdentite" accept=".pdf,.jpg,.jpeg,.png" required>
+                    <small>Format accepté: PDF, JPG, PNG</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="bordereau">Bordereau de Paiement des Frais d'Inscription *</label>
+                    <input type="file" id="bordereau" name="bordereau" accept=".pdf,.jpg,.jpeg,.png" required>
+                    <small>Format accepté: PDF, JPG, PNG</small>
+                </div>
+
+                <!-- Faculty/Institute Selection -->
+                <div class="form-group">
+                    <label for="type">Type d'Établissement *</label>
+                    <select id="type" name="type" required>
+                        <option value="">-- Sélectionner --</option>
+                        <option value="faculte">Faculté</option>
+                        <option value="institut">Institut</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="etablissement">Faculté/Institut *</label>
+                    <select id="etablissement" name="etablissement" required disabled>
+                        <option value="">-- Sélectionner d'abord le type --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialite">Spécialité *</label>
+                    <select id="specialite" name="specialite" required disabled>
+                        <option value="">-- Sélectionner d'abord l'établissement --</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">Inscrire l'Étudiant</button>
+            </form>
+        </section>
+
+        <!-- Navigation Buttons -->
+        <div class="navigation-buttons">
+            <button id="viewRegistrationBtn" class="nav-btn active">Inscription</button>
+            <button id="viewStudentsBtn" class="nav-btn">Liste des Étudiants</button>
+            <button id="viewClassesBtn" class="nav-btn">Gestion des Classes</button>
+        </div>
+
+        <!-- Students List -->
+        <section class="students-section">
+            <h2>Liste des Étudiants Inscrits</h2>
+            
+            <!-- Filter -->
+            <div class="filter-section">
+                <select id="filterEtablissement">
+                    <option value="">Tous les établissements</option>
+                </select>
+            </div>
+
+            <div id="studentsList" class="students-list">
+                <p class="no-students">Aucun étudiant inscrit pour le moment.</p>
+            </div>
+        </section>
+
+        <!-- Classes Management Section -->
+        <section class="classes-section" style="display: none;">
+            <h2>Gestion des Classes par Année et Faculté</h2>
+            
+            <div class="class-filter">
+                <div class="form-group">
+                    <label for="classYear">Année Académique</label>
+                    <input type="text" id="classYear" placeholder="Ex: 2024-2025">
+                </div>
+                
+                <div class="form-group">
+                    <label for="classFaculty">Faculté/Institut</label>
+                    <select id="classFaculty">
+                        <option value="">-- Sélectionner --</option>
+                    </select>
+                </div>
+                
+                <button id="searchClassBtn" class="submit-btn">Rechercher</button>
+            </div>
+
+            <div id="classResults" class="class-results">
+                <p class="no-students">Sélectionnez une année et une faculté pour voir les étudiants.</p>
+            </div>
+        </section>
+
+        <!-- Student Card Modal -->
+        <div id="studentCardModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="studentCard" class="student-card">
+                    <!-- Student card will be generated here -->
+                </div>
+                <button id="downloadCard" class="download-btn">Télécharger la Carte</button>
+            </div>
+        </div>
+
+        <!-- Edit Student Modal -->
+        <div id="editStudentModal" class="modal">
+            <div class="modal-content edit-modal">
+                <span class="close" id="closeEditModal">&times;</span>
+                <h2>Modifier les Informations de l'Étudiant</h2>
+                
+                <form id="editStudentForm">
+                    <input type="hidden" id="editStudentId" name="editStudentId">
+                    
+                    <div class="form-group">
+                        <label for="editNom">Nom *</label>
+                        <input type="text" id="editNom" name="editNom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editPrenom">Prénom *</label>
+                        <input type="text" id="editPrenom" name="editPrenom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editEcoleOrigine">École d'Origine *</label>
+                        <input type="text" id="editEcoleOrigine" name="editEcoleOrigine" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editAnneeAcademique">Année Académique *</label>
+                        <input type="text" id="editAnneeAcademique" name="editAnneeAcademique" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editType">Type d'Établissement *</label>
+                        <select id="editType" name="editType" required>
+                            <option value="">-- Sélectionner --</option>
+                            <option value="faculte">Faculté</option>
+                            <option value="institut">Institut</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editEtablissement">Faculté/Institut *</label>
+                        <select id="editEtablissement" name="editEtablissement" required disabled>
+                            <option value="">-- Sélectionner d'abord le type --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editSpecialite">Spécialité *</label>
+                        <select id="editSpecialite" name="editSpecialite" required disabled>
+                            <option value="">-- Sélectionner d'abord l'établissement --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editPhotoPasseport">Changer la Photo Passeport</label>
+                        <input type="file" id="editPhotoPasseport" name="editPhotoPasseport" accept=".jpg,.jpeg,.png">
+                        <small>Laisser vide pour garder la photo actuelle</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="markFraudulent" name="markFraudulent">
+                            Marquer comme Faux Documents (Suspendre l'étudiant)
+                        </label>
+                    </div>
+
+                    <div class="edit-actions">
+                        <button type="submit" class="submit-btn">Enregistrer les Modifications</button>
+                        <button type="button" id="deleteStudentBtn" class="delete-btn">Supprimer l'Étudiant</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
